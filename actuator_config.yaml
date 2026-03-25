@@ -1,0 +1,450 @@
+# 20260325 git test
+HP20:
+  'max_ft': 120.0  # (Nm)
+  'coef_pos': 1e-3
+  'coef_vel': 1e-3
+  'coef_ft': 1e-2
+  'coef_iq': 1e-2
+  'coef_is_limit': 1e-2
+  'coef_max_mos_temp': 1
+  'coef_max_motor_temp': 1
+  'coef_kp': 1
+  'coef_kd': 1
+  'default_kd': 50
+  # F-I
+  'current_step_max': 1.5  # #(A)
+  'current_step_iter': 10
+  'current_step_time': 0.5  # (s)
+  'current_step_duration': 1.0  # (s)
+  'current_conti_step_max': 32  # (A)
+  'current_conti_step_iter': 10
+  'current_conti_step_time': 0.5  # (s)
+  'current_conti_step_trajs': 1
+  'current_sin_start': 1.5  # (A)
+  'current_sin_end': -1.5  # (A)
+  'current_sin_freq': 0.5  # (Hz)
+  'current_sin_num': 5
+  # FT
+  'ft_step_init': 0.0  # (Nm)
+  'ft_step_max': 50.0  # (Nm)
+  'ft_step_num': 5
+  'ft_step_time': 3.0  # (s)ss
+  'ft_step_duration': 2.0  # (s)
+  'ft_conti_step_max': 10.0  # (Nm)
+  'ft_conti_step_iter': 5
+  'ft_conti_step_time': 2.0  # (s)
+  'ft_conti_step_trajs': 1
+  'ft_positive_sweep_start': 0.0  # (Nm)
+  'ft_positive_sweep1e-2_end': 50.0  # (Nm)
+  'ft_positive_sweep_offset': 40  # (Nm)
+  'ft_negative_sweep_start': 0.0  # (N)
+  'ft_negative_sweep_end': -50.0  # (Nm)
+  'ft_negative_sweep_offset': -20  # (Nm)
+  'ft_full_sweep_start': -50.0  # (Nm)
+  'ft_full_sweep_end': 50.0  # (Nm)
+  'ft_full_sweep_full': 0.0  # (N)
+  'ft_sweep_start_freq': 1.0  # (Hz)
+  'ft_sweep_end_freq': 50.0  # (Hz)
+  'ft_sweep_duration': 10.0  # (s)
+  'ft_sweep_traj_num': 1
+  # PVT
+  'target_pos_pd': 0  # (rad)
+  'init_pos': 0.0  # (rad)
+  'target_pos_step': 1.570  # (rad)
+  'cos_1hz_start': -0.1  # (rad)
+  'cos_1hz_end': 0.1  # (rad)
+  'cos_2hz_start': -0.47  # (rad)
+  'cos_2hz_end': 0.47  # (rad)
+  'cos_num': 5
+  # FT temperature rise
+  'ft_temp_rise_const': 50.0  # (N)
+  'ft_temp_rise_start': 0.0  # (N)
+  'ft_temp_rise_end': 50.0  # (N)
+  'ft_temp_rise_offset': 2.5  # (N)
+  'ft_temp_rise_freq': 1.0  # (Hz)
+  # evaluation metri1e-2cs
+  'p_noise_threshold_abs': 0.001  # (rad)
+  'v_noise_threshold_abs': 0.002  # (rad/s)
+  't_noise_pct_threshold_abs': 0.0025
+  'v_noise_peak_threshold_abs': 0.004  # (rad/s)
+  't_noise_peak_threshold_abs': 0.01
+  't_noise_peak_threshold_abs': 0.01
+  'sigma_threshold_pos_step': 0.10
+  'yss_err_threshold_pos_step': 0.05
+  'tr_threshold_pos_step': 0.20
+  'err_threshold_pos_cos': 0.10
+
+LA5000:
+  'max_ft': 5000.0  # (N)
+  'coef_pos': 1e-5
+  'coef_vel': 1e-4
+  'coef_ft': 1
+  'coef_iq': 1e-2
+  'coef_is_limit': 1e-2
+  'coef_max_mos_temp': 1
+  'coef_max_motor_temp': 1
+  'coef_kp': 1
+  'coef_kd': 1
+  'default_kd': 50
+  # F-I
+  'current_step_max': 20  # (A)
+  'current_step_iter': 10
+  'current_step_time': 0.5  # (s)
+  'current_step_duration': 1.0  # (s)
+  'current_conti_step_max': 20  # (A)
+  'current_conti_step_iter': 10
+  'current_conti_step_time': 0.5  # (s)
+  'current_conti_step_trajs': 1
+  'current_sin_start': 20  # (A)
+  'current_sin_end': -20  # (A)
+  'current_sin_freq': 0.5  # (Hz)
+  'current_sin_num': 5
+  
+  # FT
+  'ft_step_init': 0.0  # (N)
+  'ft_step_max': 2000.0  # (N)
+  'ft_step_num': 5
+  'ft_step_time': 3.0  # (s)
+  'ft_step_duration': 10.0  # (s)
+  'ft_conti_step_max': 2000.0  # (N)
+  'ft_conti_step_iter': 5
+  'ft_conti_step_time': 2.0  # (s)
+  'ft_conti_step_trajs': 1
+  'ft_positive_sweep_start': 0.0  # (Nm)
+  'ft_positive_sweep_end': 1000.0  # (Nm)
+  'ft_positive_sweep_offset': 2000.0  # (Nm)
+  'ft_negative_sweep_start': 0.0  # (N)
+  'ft_negative_sweep_end': -2000.0  # (Nm)
+  'ft_negative_sweep_offset': -1000.0  # (Nm)
+  'ft_full_sweep_start': -2000.0  # (Nm)
+  'ft_full_sweep_end': 2000.0  # (Nm)
+  'ft_full_sweep_full': 0.0  # (N)
+  'ft_sweep_start_freq': 1.0  # (Hz)
+  'ft_sweep_end_freq': 30.0  # (Hz)
+  'ft_sweep_duration': 10.0  # (s)
+  'ft_sweep_traj_num': 1
+  # PVT
+  'target_pos_pd': 0.03  # (m)
+  'init_pos': 0.02  # (m)
+  'target_pos_step': 0.07  # (m)
+  'cos_1hz_start': 0.05  # (m)   0.5hz is same
+  'cos_1hz_end': 0.07  # (m)     0.5hz is same
+  'cos_2hz_start': 0.04  # (m)
+  'cos_2hz_end': 0.07  # (m)
+  'cos_num': 5
+  # FT temperature rise
+  'ft_temp_rise_const': 2000.0  # (N)
+  'ft_temp_rise_start': 0.0  # (N)
+  'ft_temp_rise_end': 50.0  # (N)
+  'ft_temp_rise_offset': 2.5  # (N)
+  'ft_temp_rise_freq': 1.0  # (Hz)
+  # evaluation metrics
+  'p_noise_threshold_abs': 0.001  # (rad)
+  'v_noise_threshold_abs': 0.002  # (rad/s)
+  't_noise_pct_threshold_abs': 0.0025
+  'v_noise_peak_threshold_abs': 0.004  # (rad/s)
+  't_noise_peak_threshold_abs': 0.01
+  'sigma_threshold_pos_step': 0.10
+  'yss_err_threshold_pos_step': 0.05
+  'tr_threshold_pos_step': 0.20
+  'err_threshold_pos_cos': 0.10
+
+LA500:
+  'max_ft': 500.0  # (N)
+  'coef_pos': 1e-5
+  'coef_vel': 1e-4
+  'coef_ft': 1
+  'coef_iq': 1e-2
+  'coef_is_limit': 1e-2
+  'coef_max_mos_temp': 1
+  'coef_max_motor_temp': 1
+  'coef_kp': 1
+  'coef_kd': 1
+  'default_kd': 50
+  # F-I
+  'current_step_max': 2  # (A)
+  'current_step_iter': 10
+  'current_step_time': 0.5  # (s)
+  'current_step_duration': 1.0  # (s)
+  'current_conti_step_max': 2  # (A)
+  'current_conti_step_iter': 10
+  'current_conti_step_time': 0.5  # (s)
+  'current_conti_step_trajs': 1
+  'current_sin_start': 2  # (A)
+  'current_sin_end': -20  # (A)
+  'current_sin_freq': 0.5  # (Hz)
+  'current_sin_num': 5
+  # FT
+  'ft_step_init': 0.0  # (N)
+  'ft_step_max': 500.0  # (N)
+  'ft_step_num': 5
+  'ft_step_time': 3.0  # (s)
+  'ft_step_duration': 10.0  # (s)
+  'ft_conti_step_max': 500.0  # (N)
+  'ft_conti_step_iter': 5
+  'ft_conti_step_time': 2.0  # (s)
+  'ft_conti_step_trajs': 1
+  'ft_positive_sweep_start': 0.0  # (Nm)
+  'ft_positive_sweep_end': 500.0  # (Nm)
+  'ft_positive_sweep_offset': 100  # (Nm)
+  'ft_negative_sweep_start': 0.0  # (N)
+  'ft_negative_sweep_end': -200.0  # (Nm)
+  'ft_negative_sweep_offset': -100  # (Nm)
+  'ft_full_sweep_start': -200.0  # (Nm)
+  'ft_full_sweep_end': 200.0  # (Nm)
+  'ft_full_sweep_full': 0.0  # (N)
+  'ft_sweep_start_freq': 1.0  # (Hz)
+  'ft_sweep_end_freq': 30.0  # (Hz)
+  'ft_sweep_duration': 10.0  # (s)
+  'ft_sweep_traj_num': 1
+  # PVT
+  'target_pos_pd': 0.0  # (rad)
+  'init_pos': 0.01  # (rad)
+  'target_pos_step': 0.03  # (rad)
+  'cos_1hz_start': 0.01  # (rad)
+  'cos_1hz_end': 0.03  # (rad)
+  'cos_2hz_start': 0.01  # (rad)
+  'cos_2hz_end': 0.03  # (rad)
+  'cos_num': 5
+  # FT temperature rise
+  'ft_temp_rise_const': 200.0  # (N)
+  'ft_temp_rise_start': 0.0  # (N)
+  'ft_temp_rise_end': 50.0  # (N)
+  'ft_temp_rise_offset': 2.5  # (N)
+  'ft_temp_rise_freq': 1.0  # (Hz)
+  # evaluation metrics
+  'p_noise_threshold_abs': 0.001  # (rad)
+  'v_noise_threshold_abs': 0.002  # (rad/s)
+  't_noise_pct_threshold_abs': 0.0025
+  'v_noise_peak_threshold_abs': 0.004  # (rad/s)
+  't_noise_peak_threshold_abs': 0.01
+  'sigma_threshold_pos_step': 0.10
+  'yss_err_threshold_pos_step': 0.05
+  'tr_threshold_pos_step': 0.20
+  'err_threshold_pos_cos': 0.10
+
+HP17:
+  'max_ft': 65.0  # (Nm)
+  'coef_pos': 1e-3
+  'coef_vel': 1e-3
+  'coef_ft': 0.01 #0.017
+  'coef_iq': 1e-2
+  'coef_is_limit': 1e-2
+  'coef_max_mos_temp': 1
+  'coef_max_motor_temp': 1
+  'coef_kp': 1
+  'coef_kd': 1
+  'default_kd': 50
+  # F-I
+  'current_step_max': 11  # #(A)
+  'current_step_iter': 10
+  'current_step_time': 0.5  # (s)
+  'current_step_duration': 1.0  # (s)
+  'current_conti_step_max': 22  # (A)
+  'current_conti_step_iter': 10
+  'current_conti_step_time': 0.5  # (s)
+  'current_conti_step_trajs': 1
+  'current_sin_start': 1.5  # (A)
+  'current_sin_end': -1.5  # (A)
+  'current_sin_freq': 0.5  # (Hz)
+  'current_sin_num': 5
+  # FT
+  'ft_step_init': 0.0  # (Nm)
+  'ft_step_max': 20  # (Nm)
+  'ft_step_num': 5
+  'ft_step_time': 3.0  # (s)
+  'ft_step_duration': 10.0  # (s)
+  'ft_conti_step_max': 10.0  # (Nm)
+  'ft_conti_step_iter': 5
+  'ft_conti_step_time': 2.0  # (s)
+  'ft_conti_step_trajs': 1
+  'ft_positive_sweep_start': 0.0  # (Nm)
+  'ft_positive_sweep_end': 10.0  # (Nm)
+  'ft_positive_sweep_offset': 8.0  # (Nm)
+  'ft_negative_sweep_start': 0.0  # (N)
+  'ft_negative_sweep_end': -10.0  # (Nm)
+  'ft_negative_sweep_offset': -8  # (Nm)
+  'ft_full_sweep_start': -10.0  # (Nm)
+  'ft_full_sweep_end': 10.0  # (Nm)
+  'ft_full_sweep_full': 0.0  # (N)
+  'ft_sweep_start_freq': 1.0  # (Hz)
+  'ft_sweep_end_freq': 50.0  # (Hz)
+  'ft_sweep_duration': 10.0  # (s)
+  'ft_sweep_traj_num': 300
+  # PVT
+  'target_pos_pd': 0  # (rad)
+  'init_pos': 0.0  # (rad)
+  'target_pos_step': 1.570  # (rad)
+  'cos_1hz_start': 0.1 # (rad)
+  'cos_1hz_end': -0.1  # (rad)
+  'cos_2hz_start': -0.1  # (rad)
+  'cos_2hz_end': 0.1  # (rad)
+  'cos_num': 5
+  # FT temperature rise
+  'ft_temp_rise_const': 35.0  # (N)
+  'ft_temp_rise_start': 0.0  # (N)
+  'ft_temp_rise_end': 35.0  # (N)
+  'ft_temp_rise_offset': 2.5  # (N)
+  'ft_temp_rise_freq': 1.0  # (Hz)
+  # evaluation metrics
+  'p_noise_threshold_abs': 0.001  # (rad)
+  'v_noise_threshold_abs': 0.002  # (rad/s)
+  't_noise_pct_threshold_abs': 0.0025
+  'v_noise_peak_threshold_abs': 0.004  # (rad/s)
+  't_noise_peak_threshold_abs': 0.01
+  't_noise_peak_threshold_abs': 0.01
+  'sigma_threshold_pos_step': 0.10
+  'yss_err_threshold_pos_step': 0.05
+  'tr_threshold_pos_step': 0.20
+  'err_threshold_pos_cos': 0.10
+
+
+
+HP25:
+  'max_ft': 200.0  # (Nm)
+  'coef_pos': 1e-3
+  'coef_vel': 1e-3
+  'coef_ft': 0.01
+  'coef_iq': 1e-2
+  'coef_is_limit': 1e-2
+  'coef_max_mos_temp': 1
+  'coef_max_motor_temp': 1
+  'coef_kp': 1
+  'coef_kd': 1
+  'default_kd': 50
+  # F-I
+  'current_step_max': 41  # #(A)
+  'current_step_iter': 10
+  'current_step_time': 0.5  # (s)
+  'current_step_duration': 1.0  # (s)
+  'current_conti_step_max': 41 # (A)
+  'current_conti_step_iter': 10
+  'current_conti_step_time': 0.5  # (s)
+  'current_conti_step_trajs': 1
+  'current_sin_start': 41  # (A)
+  'current_sin_end': -41  # (A)
+  'current_sin_freq': 0.5  # (Hz)
+  'current_sin_num': 5
+  # FT
+  'ft_step_init': 0.0  # (Nm)
+  'ft_step_max': 30 # (Nm)
+  'ft_step_num': 5
+  'ft_step_time': 3  # (s)
+  'ft_step_duration': 10.0  # (s)
+  'ft_conti_step_max': 10.0  # (Nm)
+  'ft_conti_step_iter': 5
+  'ft_conti_step_time': 2.0  # (s)
+  'ft_conti_step_trajs': 1
+  'ft_positive_sweep_start': 0.0  # (Nm)
+  'ft_positive_sweep_end': 10  # (Nm)
+  'ft_positive_sweep_offset': 8  # (Nm)
+  'ft_negative_sweep_start': 0.0  # (N)
+  'ft_negative_sweep_end': -10.0  # (Nm)
+  'ft_negative_sweep_offset': -8  # (Nm)
+  'ft_full_sweep_start': -10  # (Nm)
+  'ft_full_sweep_end': 10 # (Nm)
+  'ft_full_sweep_full': 0.0  # (N)
+  'ft_sweep_start_freq': 1.0  # (Hz)
+  'ft_sweep_end_freq': 50.0  # (Hz)
+  'ft_sweep_duration': 10.0  # (s)
+  'ft_sweep_traj_num': 1
+  # PVT
+  'target_pos_pd': 0  # (rad)
+  'init_pos': 0.5  # (rad)
+  'target_pos_step': 1.570  # (rad)
+  'cos_1hz_start': 0.1 # (rad)
+  'cos_1hz_end': -0.1  # (rad)
+  'cos_2hz_start': -0.1  # (rad)
+  'cos_2hz_end': 0.1 # (rad)
+  'cos_num': 3
+  # FT temperature rise
+  'ft_temp_rise_const': 35.0  # (N)
+  'ft_temp_rise_start': 0.0  # (N)
+  'ft_temp_rise_end': 35.0  # (N)
+  'ft_temp_rise_offset': 2.5  # (N)
+  'ft_temp_rise_freq': 1.0  # (Hz)
+  # evaluation metrics
+  'p_noise_threshold_abs': 0.001  # (rad)
+  'v_noise_threshold_abs': 0.002  # (rad/s)
+  't_noise_pct_threshold_abs': 0.0025
+  'v_noise_peak_threshold_abs': 0.004  # (rad/s)
+  't_noise_peak_threshold_abs': 0.01
+  't_noise_peak_threshold_abs': 0.01
+  'sigma_threshold_pos_step': 0.10
+  'yss_err_threshold_pos_step': 0.05
+  'tr_threshold_pos_step': 0.20
+  'err_threshold_pos_cos': 0.10 
+
+LA400:
+  'max_ft': 300.0  # (N)
+  'coef_pos': 1e-5
+  'coef_vel': 1e-4
+  'coef_ft': 1
+  'coef_iq': 1e-2
+  'coef_is_limit': 1e-2
+  'coef_max_mos_temp': 1
+  'coef_max_motor_temp': 1
+  'coef_kp': 1
+  'coef_kd': 1
+  'default_kd': 50
+  # F-I
+  'current_step_max': 2  # (A)
+  'current_step_iter': 10
+  'current_step_time': 0.5  # (s)
+  'current_step_duration': 1.0  # (s)
+  'current_conti_step_max': 2  # (A)
+  'current_conti_step_iter': 10
+  'current_conti_step_time': 0.5  # (s)
+  'current_conti_step_trajs': 1
+  'current_sin_start': 2  # (A)
+  'current_sin_end': -20  # (A)
+  'current_sin_freq': 0.5  # (Hz)
+  'current_sin_num': 5
+  # FT
+  'ft_step_init': 0.0  # (N)
+  'ft_step_max': 300.0  # (N)
+  'ft_step_num': 5
+  'ft_step_time': 3.0  # (s)
+  'ft_step_duration': 10.0  # (s)
+  'ft_conti_step_max': 300.0  # (N)
+  'ft_conti_step_iter': 5
+  'ft_conti_step_time': 2.0  # (s)
+  'ft_conti_step_trajs': 1
+  'ft_positive_sweep_start': 0.0  # (Nm)
+  'ft_positive_sweep_end': 200.0  # (Nm)
+  'ft_positive_sweep_offset': 100  # (Nm)
+  'ft_negative_sweep_start': 0.0  # (N)
+  'ft_negative_sweep_end': -200.0  # (Nm)
+  'ft_negative_sweep_offset': -100  # (Nm)
+  'ft_full_sweep_start': -200.0  # (Nm)
+  'ft_full_sweep_end': 200.0  # (Nm)
+  'ft_full_sweep_full': 0.0  # (N)
+  'ft_sweep_start_freq': 1.0  # (Hz)
+  'ft_sweep_end_freq': 30.0  # (Hz)
+  'ft_sweep_duration': 10.0  # (s)
+  'ft_sweep_traj_num': 1
+  # PVT
+  'target_pos_pd': 0.0  # (m)
+  'init_pos': 0.01  # (m)
+  'target_pos_step': 0.03  # (m)
+  'cos_1hz_start': 0.005  # (m)
+  'cos_1hz_end': 0.040  # (m)
+  'cos_2hz_start': 0.01  # (m)
+  'cos_2hz_end': 0.03  # (m)
+  'cos_num': 10
+  # FT temperature rise
+  'ft_temp_rise_const': 200.0  # (N)
+  'ft_temp_rise_start': 0.0  # (N)
+  'ft_temp_rise_end': 50.0  # (N)
+  'ft_temp_rise_offset': 2.5  # (N)
+  'ft_temp_rise_freq': 1.0  # (Hz)
+  # evaluation metrics
+  'p_noise_threshold_abs': 0.001  # (rad)
+  'v_noise_threshold_abs': 0.002  # (rad/s)
+  't_noise_pct_threshold_abs': 0.0025
+  'v_noise_peak_threshold_abs': 0.004  # (rad/s)
+  't_noise_peak_threshold_abs': 0.01
+  'sigma_threshold_pos_step': 0.10
+  'yss_err_threshold_pos_step': 0.05
+  'tr_threshold_pos_step': 0.20
+  'err_threshold_pos_cos': 0.10
