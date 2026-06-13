@@ -37,6 +37,7 @@ class Actuator:
         self.SetConfig(actuator_type)
 
         self.default_kd = 50
+        self._last_err = 0
 
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 
@@ -152,6 +153,10 @@ class Actuator:
             'id_ref', 'iq_ref', 'is_limit', 'ft_ref',
             'max_mos_temp', 'max_motor_temp', 'index'
         ]
+        pos = vel = iq = ft = drv_target_iq = 0.0
+        err = status = -1
+        idx = 0
+        ia = ib = ic = id_ref = 0
         try:
             vals = struct.unpack(UNPACK_FORMAT, msg)
             drv = dict(zip(FIELD_NAMES, vals))
@@ -164,6 +169,11 @@ class Actuator:
             drv_target_iq = float(self.GetCurrent('iq_ref'))
             status = int(drv['status'])
             err = int(drv['err'])
+            if err != 0 and err != self._last_err:
+                print(f"[Actuator] Joint {id} fault err=0x{err:04X}")
+                self._last_err = err
+            elif err == 0:
+                self._last_err = 0
             idx = int(drv['index'])
             ia = int(drv['ia'])
             ib = int(drv['ib'])
@@ -171,9 +181,8 @@ class Actuator:
             id_ref = int(drv['id_ref'])
 
         except Exception as e:
-            pos = vel = iq = ft = iq = drv_target_iq = 0.0
-            err = status = -1
-            idx = 0
+            if bus.debug:
+                print(f"[Actuator] Failed to parse PDO for joint {id}: {e}")
             
         try:
             kp = int(self.GetTarget('kp'))
@@ -266,7 +275,8 @@ class Actuator:
         b_idx = kai_bytes(self.idx, 1.0, 2, signed=False)
 
 
-        bus.pdo_write(bytes(b_ctl + b_pos + b_vel + b_tau + b_kp + b_kd + b_idx))
+        #bus.pdo_write(bytes(b_ctl + b_pos + b_vel + b_tau + b_kp + b_kd + b_idx))
+        bus.pdo_write(bytes(b_ctl + b_kp + b_pos + b_kd + b_vel + b_tau + b_idx))
 
         self.SetTarget(self.idx, kp, pos, kd, vel, ft)
         self.idx += 1
@@ -358,9 +368,13 @@ class Actuator:
 
     # --------------- 公共底层 ---------------
     def _send_tau_and_wait(self, tau, dt = 0):
-        t0 = time.perf_counter()
-        self.SetFTLoopControlCmd(0, 0.0, 0, 0.0, tau)
-        self.Wait(t0, dt)
+        hold = self.period if dt == 0 else dt
+        t_end = time.perf_counter() + hold
+        kd = self.Get('default_kd', int)
+        while time.perf_counter() < t_end:
+            t = time.perf_counter()
+            self.SetFTLoopControlCmd(0, 0.0, kd, 0.0, tau)
+            self.Wait(t, self.period)
 
     def _pulse(self, thrust, base, t_on, t_off):
         """正负或单程脉冲：先发 thrust 持续 t_on，再发 base 持续 t_off"""
@@ -1002,10 +1016,11 @@ def Testcase_HighPLowDTracking1Hz(kp_high, kd_low):
 
 
 
-@kai_testcase(name='repeat_traj_1hz', info='重复1Hz轨迹100次')
+@kai_testcase(name='repeat_traj_1hz', info='重复1Hz轨迹n次')
 def Testcase_repeat1HzTraj_SimpleFix():
-    for i in range(100):
-        print(f"=== Cycle {i+1}/100 ===")
+    n=100
+    for i in range(n):
+        print(f"=== Cycle {i+1}/{n} ===")
         Testcase_HighPLowDTracking1Hz(kp_high=400, kd_low=30)            
         print("Disabling motor...")
         motor.Enable(0)
@@ -1047,7 +1062,7 @@ def Testcase_HighPLowDTracking05Hz(kp_high, kd_low):
 #add 0.5Hz end
 
 
-@kai_testcase(name='high_p_low_d_traj_tracking_2hz', info='上P下D_轨迹跟随_2Hz')
+@kai_testcase(name='high_p_low_d_traj_2hz', info='上P下D_轨迹跟随_2Hz')
 def Testcase_HighPLowDTracking2Hz(kp_high, kd_low):
     motor.Enable(1)
     start_pos = motor.Get('cos_2hz_start') 
@@ -1203,17 +1218,19 @@ def Testcase_CurrentLoop():
 
 @kai_testcase(name = 'select', info = "select motor")
 def Testcase_SelectMotor(id: int):
+    motor.stop = True
     motor.Enable(0)
     motor.SetUpload(0)
-    bus.set_id(id)
     type = input("please input actuator type (default HP20):")
     if type == "":
         type = "HP20"
     print(f"========= select actuator: {id}, type: {type} ===========")
+    bus.set_id(id)
     motor.SetConfig(type)
     motor.SetHeartbeat(0)
     motor.EnableStandBy()
     motor.SetUpload(1)
+    motor.stop = False
     # motor.SetControlLoop(2)
     # motor.Enable(1)
     # motor.EnablePVT()

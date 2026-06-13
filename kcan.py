@@ -25,6 +25,7 @@ class CANBus:
         self.id_ = 1
         self.debug = False
 
+
         self.stop_event = threading.Event()
         receive_thread = threading.Thread(target=self.pdo_poll, name="RecvPDOThread", daemon=True)
         receive_thread.start()

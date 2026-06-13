@@ -126,11 +126,11 @@ LA5000:
   'target_pos_pd': 0.03  # (m)
   'init_pos': 0.02  # (m)
   'target_pos_step': 0.07  # (m)
-  'cos_1hz_start': 0.05  # (m)   0.5hz is same
-  'cos_1hz_end': 0.07  # (m)     0.5hz is same
+  'cos_1hz_start': 0.03  # (m)   0.5hz is same
+  'cos_1hz_end': 0.05  # (m)     0.5hz is same
   'cos_2hz_start': 0.04  # (m)
   'cos_2hz_end': 0.07  # (m)
-  'cos_num': 5
+  'cos_num': 20
   # FT temperature rise
   'ft_temp_rise_const': 2000.0  # (N)
   'ft_temp_rise_start': 0.0  # (N)
@@ -200,10 +200,10 @@ LA500:
   'target_pos_pd': 0.0  # (rad)
   'init_pos': 0.01  # (rad)
   'target_pos_step': 0.03  # (rad)
-  'cos_1hz_start': 0.01  # (rad)
-  'cos_1hz_end': 0.03  # (rad)
-  'cos_2hz_start': 0.01  # (rad)
-  'cos_2hz_end': 0.03  # (rad)
+  'cos_1hz_start': 0.01  # (m)
+  'cos_1hz_end': 0.02  # (m)
+  'cos_2hz_start': 0.01  # (m)
+  'cos_2hz_end': 0.03  # (m)
   'cos_num': 5
   # FT temperature rise
   'ft_temp_rise_const': 200.0  # (N)
@@ -352,10 +352,10 @@ HP25:
   'init_pos': 0.5  # (rad)
   'target_pos_step': 1.570  # (rad)
   'cos_1hz_start': 0.1 # (rad)
-  'cos_1hz_end': -0.1  # (rad)
-  'cos_2hz_start': -0.1  # (rad)
-  'cos_2hz_end': 0.1 # (rad)
-  'cos_num': 3
+  'cos_1hz_end': -0.1 # (rad)
+  'cos_2hz_start': 0.1  # (rad)
+  'cos_2hz_end': -0.1 # (rad)
+  'cos_num': 5
   # FT temperature rise
   'ft_temp_rise_const': 35.0  # (N)
   'ft_temp_rise_start': 0.0  # (N)
